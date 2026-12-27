@@ -10,16 +10,19 @@ spring:
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
     properties:
-      security.protocol: ${KAFKA_SECURITY_PROTOCOL:SASL_SSL}
+      security.protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
       sasl.mechanism: ${KAFKA_SASL_MECHANISM:SCRAM-SHA-256}
       sasl.jaas.config: ${KAFKA_SASL_JAAS_CONFIG:}
+      ssl.truststore.location: ${KAFKA_SSL_TRUSTSTORE_LOCATION:}
+      ssl.truststore.type: ${KAFKA_SSL_TRUSTSTORE_TYPE:PEM}
     consumer:
       group-id: dispatch
       auto-offset-reset: earliest
     producer:
       properties:
         max.block.ms: 5000
-    listener.concurrency: ${KAFKA_CONCURRENCY:6}
+    listener:
+      concurrency: ${KAFKA_CONCURRENCY:6}
 
 springdoc:
   swagger-ui.path: /docs
