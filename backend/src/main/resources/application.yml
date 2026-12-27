@@ -6,8 +6,13 @@ spring:
   data:
     mongodb.uri: ${MONGODB_URI:mongodb://localhost:27017/tomato}
     redis.url: ${REDIS_URL:redis://localhost:6379}
+  
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    properties:
+      security.protocol: ${KAFKA_SECURITY_PROTOCOL:SASL_SSL}
+      sasl.mechanism: ${KAFKA_SASL_MECHANISM:SCRAM-SHA-256}
+      sasl.jaas.config: ${KAFKA_SASL_JAAS_CONFIG:}
     consumer:
       group-id: dispatch
       auto-offset-reset: earliest
@@ -15,6 +20,7 @@ spring:
       properties:
         max.block.ms: 5000
     listener.concurrency: ${KAFKA_CONCURRENCY:6}
+
 springdoc:
   swagger-ui.path: /docs
 app:
