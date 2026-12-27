@@ -1,0 +1,48 @@
+:root { --leaf:#1f4d36; --tomato:#d7261e; --mist:#eef3ef; --ink:#14231b; --white:#fff; --line:#cbd8cf }
+* { box-sizing:border-box }
+body { margin:0; background:var(--mist); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+h1,h2,.eta { font-family:'Bricolage Grotesque',system-ui,sans-serif; line-height:1.15 }
+h1 { margin:0; font-size:1.5rem }
+header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; padding:16px 24px; background:var(--leaf); color:var(--white) }
+nav { display:flex; gap:8px; text-transform:capitalize }
+main { max-width:1040px; margin:auto; padding:24px }
+.welcome { max-width:460px }
+.welcome h2 { font-size:2.6rem; font-weight:800 }
+.welcome form { display:grid; gap:8px; margin-top:24px }
+.columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px }
+input,select,button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink) }
+input:not([type=checkbox]) { width:100% }
+button { cursor:pointer; white-space:nowrap }
+button:disabled { opacity:.45; cursor:default }
+.primary { background:var(--tomato); border-color:var(--tomato); color:var(--white) }
+.link { border:0; background:none; padding:0; text-decoration:underline; text-align:left; white-space:normal }
+nav button[aria-pressed=true] { background:var(--tomato); color:var(--white); border-color:var(--tomato) }
+.row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line) }
+.offer { border-left:5px solid var(--tomato); padding-left:12px }
+.error { color:#a3140f }
+.steps { display:flex; list-style:none; padding:0; gap:4px; font-size:.8rem }
+.steps li { flex:1; padding-top:6px; border-top:5px solid var(--line) }
+.steps li.done { border-color:var(--tomato) }
+.eta { font-size:2.4rem; font-weight:800; margin:8px 0 }
+.map { height:320px; border-radius:10px }
+code { word-break:break-all }
+:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px }
+.welcome { max-width:560px }
+h3 { margin:16px 0 4px; font-size:1.1rem }
+.bar,.actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.bar input { flex:1; min-width:160px; width:auto }
+.address { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+.notice { padding:12px; border-left:5px solid var(--tomato); background:var(--white) }
+.picker { margin:8px 0 }
+.picker .map { margin-top:8px; height:280px }
+.addresses { font-size:.9rem }
+.map { isolation:isolate }
+select { width:100% }
+.badge { display:flex; justify-content:center; align-items:center; height:36px; width:100%; border-radius:18px; background:var(--white); border:2px solid var(--leaf); font-size:20px; box-shadow:0 2px 6px #0004 }
+.badge.stack { border-color:var(--tomato) }
+.chat { display:grid; gap:6px; max-height:280px; overflow-y:auto; margin-bottom:8px }
+.chat p { margin:0; padding:8px 12px; border-radius:10px; max-width:88% }
+.chat .user { justify-self:end; background:var(--leaf); color:var(--white) }
+.chat .assistant { justify-self:start; background:var(--white) }
+.chat small { display:block; opacity:.6 }
+.chat + .actions { margin-bottom:8px }

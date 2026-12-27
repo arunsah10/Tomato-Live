@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  task.scheduling.pool.size: 4
+  data:
+    mongodb.uri: ${MONGODB_URI:mongodb://localhost:27017/tomato}
+    redis.url: ${REDIS_URL:redis://localhost:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: dispatch
+      auto-offset-reset: earliest
+    producer:
+      properties:
+        max.block.ms: 5000
+    listener.concurrency: ${KAFKA_CONCURRENCY:6}
+springdoc:
+  swagger-ui.path: /docs
+app:
+  jwt-secret: ${JWT_SECRET:local-dev-secret-change-me-at-least-32-bytes}
+  admin-email: ${ADMIN_EMAIL:admin@tomato.local}
+  admin-password: ${ADMIN_PASSWORD:admin12345}
+  eval-enabled: ${EVAL_ENABLED:false}
+  mock-payments: ${MOCK_PAYMENTS:false}
+  seed-demo: ${SEED_DEMO:false}
+  webhook-secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  dispatch:
+    radius-km: ${DISPATCH_RADIUS_KM:5}
+    offer-seconds: ${OFFER_SECONDS:30}
+  rate-limit:
+    per-minute: ${RATE_LIMIT_PER_MINUTE:3000}
+    auth-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:30}
+  ai:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
